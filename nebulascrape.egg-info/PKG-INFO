@@ -1,0 +1,75 @@
+Metadata-Version: 2.4
+Name: nebulascrape
+Version: 0.0.1
+Summary: NebulaScrape — Ultra-powerful HTTP scraping library with smart bypass, async support, and modular transport.
+Home-page: https://github.com/MERO/nebulascrape
+Author: MERO
+Author-email: TG@QP4M
+Keywords: nebulascrape,cloudflare,scraping,ddos,scrape,webscraper,anti-bot,waf,bypass,challenge,akamai,datadome,perimeterx,kasada,async,fingerprint,tls,http2
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Natural Language :: English
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Internet :: WWW/HTTP
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: requests>=2.9.2
+Requires-Dist: requests_toolbelt>=0.9.1
+Requires-Dist: pyparsing>=2.4.7
+Requires-Dist: httpx[http2]>=0.24.0
+Requires-Dist: h2>=4.0.0
+Requires-Dist: aiohttp>=3.8.0
+Provides-Extra: headless
+Requires-Dist: curl_cffi>=0.5.0; extra == "headless"
+Provides-Extra: brotli
+Requires-Dist: brotli>=1.0.9; extra == "brotli"
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license-file
+Dynamic: provides-extra
+Dynamic: requires-dist
+Dynamic: summary
+
+# NebulaScrape
+
+```python
+from nebulascrape import Client
+
+client = Client(profile="chrome_windows", auto_retry=True)
+r = client.get("https://example.com")
+print(r.status_code, r.meta)
+```
+
+```python
+import asyncio
+from nebulascrape import AsyncClient
+
+async def main():
+    client = AsyncClient(profile="chrome_windows", auto_retry=True)
+    r = await client.get("https://example.com")
+    print(r.status_code, r.meta)
+
+asyncio.run(main())
+```
+
+```python
+from nebulascrape import NebulaScraper
+
+scraper = NebulaScraper(browser={"browser": "chrome", "platform": "windows"})
+r = scraper.get("https://target.com")
+print(r.meta["challenge_type"], r.meta["risk_score"])
+```
